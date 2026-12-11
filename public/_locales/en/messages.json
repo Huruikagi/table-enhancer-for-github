@@ -1,4 +1,11 @@
 {
+  "tableSettings": { "message": "Table settings" },
+  "hoverSettings": { "message": "Hover highlighting" },
+  "hoverTarget": { "message": "Highlight" },
+  "hoverBoth": { "message": "Row and column" },
+  "hoverRow": { "message": "Row only" },
+  "hoverColumn": { "message": "Column only" },
+  "hoverOff": { "message": "Off" },
   "globalFreezeSettings": { "message": "Global freeze settings" },
   "globalFreezeDescription": {
     "message": "Default frozen rows and columns for all tables. Saved heading defaults take priority. Changes apply the next time you open or reload a page."

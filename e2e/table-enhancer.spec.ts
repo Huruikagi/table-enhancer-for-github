@@ -761,11 +761,12 @@ test("global defaults, explicit zero heading overrides, and removal persist acro
   const optionsOpened = context.waitForEvent("page");
   await wrapper.getByRole("link", { name: "Global freeze settings" }).click();
   const options = await optionsOpened;
-  await expect(options.getByRole("button", { name: "Save settings" })).toBeEnabled();
+  const freezeForm = options.getByRole("form", { name: "Global freeze settings" });
+  await expect(freezeForm.getByRole("button", { name: "Save settings" })).toBeEnabled();
   await options.getByLabel("Frozen rows").fill("1");
   await options.getByLabel("Frozen columns").fill("1");
-  await options.getByRole("button", { name: "Save settings" }).click();
-  await expect(options.getByRole("status")).toHaveText("Saved");
+  await freezeForm.getByRole("button", { name: "Save settings" }).click();
+  await expect(freezeForm.getByRole("status")).toHaveText("Saved");
   // Saving global settings does not mutate a table already being edited.
   await expect(wrapper.getByLabel("Frozen rows")).toHaveValue("0");
   await page.reload();
@@ -813,6 +814,44 @@ test("saves freeze defaults and reapplies them after reload", async ({ page }) =
     "data-github-table-enhancer-frozen-rows",
     "true",
   );
+});
+
+test("applies saved hover modes to open tables and restores the choice on reload", async ({
+  page,
+  context,
+}) => {
+  await page.goto(fixtureUrl);
+  const table = page.locator(".github-table-enhancer-scroll").first();
+  await table.getByRole("button", { name: "Freeze", exact: true }).click();
+  const opened = context.waitForEvent("page");
+  await table.getByRole("link", { name: "Global freeze settings" }).click();
+  const options = await opened;
+  const form = options.getByRole("form", { name: "Hover highlighting" });
+  const mode = form.getByRole("combobox", { name: "Highlight" });
+  await expect(mode).toHaveValue("both");
+  await table.getByRole("button", { name: "Freeze", exact: true }).click();
+  const cell = table.locator("tbody tr").first().locator("td").nth(1);
+  const marked = "[data-github-table-enhancer-hover]";
+  for (const next of ["row", "column", "off", "both", "row"]) {
+    await mode.selectOption(next);
+    await form.getByRole("button", { name: "Save settings" }).click();
+    await expect(form.getByRole("status")).toHaveText("Saved");
+    await cell.hover();
+    await expect(table.locator(`tbody tr:first-child > td:first-child${marked}`)).toHaveCount(
+      Number(next === "row" || next === "both"),
+    );
+    await expect(table.locator(`thead th:nth-child(2)${marked}`)).toHaveCount(
+      Number(next === "column" || next === "both"),
+    );
+    if (next === "off") await expect(table.locator(marked)).toHaveCount(0);
+    else await expect(cell).toHaveAttribute("data-github-table-enhancer-hover", "cell");
+  }
+  await options.reload();
+  await expect(mode).toHaveValue("row");
+  await page.reload();
+  await cell.hover();
+  await expect(cell).toHaveAttribute("data-github-table-enhancer-hover", "cell");
+  await expect(table.locator(marked)).toHaveCount(5);
 });
 
 test("keeps keyboard focus inside Focus mode and restores background state", async ({ page }) => {

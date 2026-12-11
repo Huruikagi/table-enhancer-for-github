@@ -1,4 +1,11 @@
 {
+  "tableSettings": { "message": "Configuración de tablas" },
+  "hoverSettings": { "message": "Resaltado al pasar el cursor" },
+  "hoverTarget": { "message": "Resaltar" },
+  "hoverBoth": { "message": "Fila y columna" },
+  "hoverRow": { "message": "Solo la fila" },
+  "hoverColumn": { "message": "Solo la columna" },
+  "hoverOff": { "message": "Desactivado" },
   "globalFreezeSettings": { "message": "Configuración global de inmovilización" },
   "globalFreezeDescription": {
     "message": "Filas y columnas inmovilizadas por defecto para todas las tablas. Los valores guardados por encabezado tienen prioridad. Los cambios se aplican al abrir o recargar la página."

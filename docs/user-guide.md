@@ -84,6 +84,8 @@ The extension UI follows Chrome's display language. English is the default; Japa
 
 Hover a cell to softly highlight its row and column. The cell under the pointer gets a stronger tint, helping you follow wide tables back to their row label and column heading. Highlights follow scrolling and disappear when you leave the table. They work with hidden columns, sorting, frozen cells, row selection, and Focus mode, and do not change copied content or saved settings.
 
+Open the extension's Options page and choose **Row only**, **Column only**, **Row and column** (default), or **Off** under **Hover highlighting**. Select **Save settings** to apply your choice to open tables and remember it for future pages.
+
 <figure class="guide-figure">
   <a href="{{ site.baseurl }}/store-assets/screenshots/user-guide-hover.png" aria-label="Open full-size screenshot: A hovered cell highlighting its row and column.">
     <img src="{{ site.baseurl }}/store-assets/screenshots/user-guide-hover.png" alt="A hovered cell highlighting its row and column." loading="lazy" width="1280" height="800">
@@ -228,7 +230,7 @@ Check that you have opened the rendered preview of a Markdown **file**, with `/b
 <details markdown="1">
 <summary>Will this change my file or save my filters?</summary>
 
-Your source Markdown stays unchanged. Filters, sorting, hidden items, widths, and wrapping are temporary. Global freeze settings and freeze values explicitly saved with **Save default** are remembered locally. Saved heading defaults apply to matching headings in the same repository.
+Your source Markdown stays unchanged. Filters, sorting, hidden items, widths, and wrapping are temporary. Hover highlighting preferences, global freeze settings and freeze values explicitly saved with **Save default** are remembered locally. Saved heading defaults apply to matching headings in the same repository.
 
 </details>
 

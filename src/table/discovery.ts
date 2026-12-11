@@ -6,6 +6,7 @@ import {
   removeHeadingFreezeRule,
   saveHeadingFreezeRule,
 } from "./freeze-rule-storage";
+import { observeHoverMode } from "./hover-settings";
 import { mountManagedTable } from "./lifecycle";
 
 export { isMarkdownBlobPage } from "../page-navigation";
@@ -82,6 +83,7 @@ export function wrapTable(table: HTMLTableElement): void {
   }
 
   const runtime = mountManagedTable(table, {
+    observeHoverMode: globalThis.chrome?.storage?.local?.onChanged ? observeHoverMode : undefined,
     defaultValuesPromise: readEffectiveFreezeDefault(repository, headingText),
     settingsUrl: typeof chrome !== "undefined" ? chrome.runtime?.getURL("options.html") : undefined,
     onRemoveDefault:

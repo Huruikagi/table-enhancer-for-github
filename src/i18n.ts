@@ -1,4 +1,11 @@
 export const englishMessages = {
+  tableSettings: "Table settings",
+  hoverSettings: "Hover highlighting",
+  hoverTarget: "Highlight",
+  hoverBoth: "Row and column",
+  hoverRow: "Row only",
+  hoverColumn: "Column only",
+  hoverOff: "Off",
   globalFreezeSettings: "Global freeze settings",
   globalFreezeDescription:
     "Default frozen rows and columns for all tables. Saved heading defaults take priority. Changes apply the next time you open or reload a page.",

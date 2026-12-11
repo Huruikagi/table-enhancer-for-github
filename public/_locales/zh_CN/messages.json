@@ -1,4 +1,11 @@
 {
+  "tableSettings": { "message": "表格设置" },
+  "hoverSettings": { "message": "鼠标悬停高亮" },
+  "hoverTarget": { "message": "高亮范围" },
+  "hoverBoth": { "message": "行和列" },
+  "hoverRow": { "message": "仅行" },
+  "hoverColumn": { "message": "仅列" },
+  "hoverOff": { "message": "关闭" },
   "globalFreezeSettings": { "message": "全局冻结设置" },
   "globalFreezeDescription": {
     "message": "所有表格的默认冻结行数和列数。已保存的标题设置优先。更改将在下次打开或刷新页面时生效。"

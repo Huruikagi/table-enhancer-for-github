@@ -1,4 +1,11 @@
 {
+  "tableSettings": { "message": "表の設定" },
+  "hoverSettings": { "message": "ホバー時のハイライト" },
+  "hoverTarget": { "message": "ハイライト範囲" },
+  "hoverBoth": { "message": "行と列" },
+  "hoverRow": { "message": "行のみ" },
+  "hoverColumn": { "message": "列のみ" },
+  "hoverOff": { "message": "オフ" },
   "globalFreezeSettings": { "message": "全体の固定設定" },
   "globalFreezeDescription": {
     "message": "すべての表に適用する固定行数・列数です。保存済みの見出し設定がある場合はそちらを優先します。変更は次回のページ表示・再読み込みから適用されます。"

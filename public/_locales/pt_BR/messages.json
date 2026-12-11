@@ -1,4 +1,11 @@
 {
+  "tableSettings": { "message": "Configurações de tabela" },
+  "hoverSettings": { "message": "Destaque ao passar o cursor" },
+  "hoverTarget": { "message": "Destacar" },
+  "hoverBoth": { "message": "Linha e coluna" },
+  "hoverRow": { "message": "Apenas a linha" },
+  "hoverColumn": { "message": "Apenas a coluna" },
+  "hoverOff": { "message": "Desativado" },
   "globalFreezeSettings": { "message": "Configurações globais de congelamento" },
   "globalFreezeDescription": {
     "message": "Linhas e colunas congeladas por padrão para todas as tabelas. Os valores salvos por título têm prioridade. As alterações são aplicadas ao abrir ou recarregar a página."

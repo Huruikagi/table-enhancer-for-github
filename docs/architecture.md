@@ -153,6 +153,8 @@ Pointer hover is transient browser feedback owned by `features/hover.ts`, outsid
 The mount runtime refreshes it after reconciliation and destroys its listeners and pending frame
 with the table. It paints only data attributes, coalesces scroll hit testing, and leaves cell
 content, geometry, persistent settings, and other feature projections unchanged.
+Discovery supplies a local storage subscription at mount so each table can apply the global
+hover mode on load and after a save. Destroying the runtime also releases the subscription.
 
 ## DOM reconciliation
 

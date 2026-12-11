@@ -27,12 +27,14 @@ import {
   installTableSortControls,
   resetTableSortControls,
 } from "./features/sort";
+import type { observeHoverMode } from "./hover-settings";
 import { reconcileTable } from "./reconcile";
 import { initializeOriginalRowIndexes } from "./row-dom";
 import type { FreezeOptions } from "./state";
 import { createTableControls, destroyTableControls } from "./ui/controls";
 
 export type TableRuntimeOptions = {
+  observeHoverMode?: typeof observeHoverMode;
   copy?: (table: HTMLTableElement, format: CopyFormat) => Promise<void>;
   defaultValuesPromise?: Promise<FreezeOptions | null> | null;
   headingText?: string | null;
@@ -64,6 +66,7 @@ export function mountTableRuntime(
   installTableSortControls(table);
   reconcileTable(table, null, controller.getState());
   const hover = installTableHover(table);
+  const stopObservingHover = options.observeHoverMode?.(hover.setMode);
 
   const removeProjection = controller.subscribe((state, previousState) => {
     reconcileTable(table, previousState, state);
@@ -166,6 +169,7 @@ export function mountTableRuntime(
 
       controller.dispatch({ type: "reset" });
       isDestroyed = true;
+      stopObservingHover?.();
       hover.destroy();
       table.removeEventListener("click", handleClick);
       table.removeEventListener("keydown", handleSelectionEscape);
