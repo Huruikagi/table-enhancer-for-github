@@ -13,7 +13,7 @@ importers:
     dependencies:
       preact:
         specifier: ^11.0.0
-        version: 11.1.0
+        version: 11.2.0
       yaml:
         specifier: ^2.9.1
         version: 2.9.1
@@ -793,8 +793,8 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  preact@11.1.0:
-    resolution: {integrity: sha512-hz1VsjWx5pSYPDVEzb9w+XyOmQpP1qW/ZEaMiYm+C8ykJr8KP+TKGZIbCW0QmZ/Yr/jg3XkZoziEWn9iWHZ9Mw==}
+  preact@11.2.0:
+    resolution: {integrity: sha512-/HfHI/7N84e6GrWBJ3J280z3mLaRJiDcSvj/A+y/4AbLnND/1UlGHe1sR6oYuTGwId0nP7dqDU9OnLxMPZ7xBg==}
     peerDependencies:
       preact-render-to-string: '>=6.7.0'
     peerDependenciesMeta:
@@ -1486,7 +1486,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.2.4
 
-  preact@11.1.0: {}
+  preact@11.2.0: {}
 
   punycode@2.3.1: {}
 
