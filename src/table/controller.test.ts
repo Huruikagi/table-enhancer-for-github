@@ -42,4 +42,19 @@ describe("TableController", () => {
     expect(controller.getState().isWrapped).toBe(false);
     expect(listener).not.toHaveBeenCalled();
   });
+
+  it("applies only the latest removal without notifying when a request starts", () => {
+    const controller = createTableController({ rows: 5, columns: 5 });
+    const listener = vi.fn();
+    controller.subscribe(listener);
+
+    const completeFirst = controller.beginFreezeDefaultRemoval();
+    const completeSecond = controller.beginFreezeDefaultRemoval();
+    completeFirst({ rows: 1, columns: 1 });
+    expect(listener).not.toHaveBeenCalled();
+
+    completeSecond({ rows: 2, columns: 1 });
+    expect(controller.getState().freeze).toEqual({ rows: 2, columns: 1 });
+    expect(listener).toHaveBeenCalledOnce();
+  });
 });

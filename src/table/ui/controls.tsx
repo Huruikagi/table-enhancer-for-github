@@ -10,7 +10,7 @@ import {
 import type { TableController } from "../controller";
 import type { CopyFormat } from "../features/copy";
 import { useTableFocusMode } from "../features/focus-mode";
-import { getFilterRegularExpressionError, getTableFilterResult } from "../features/visibility";
+import type { TableFilterResult } from "../features/visibility";
 import type { FreezeOptions } from "../state";
 import { ControlIcon } from "./control-icons";
 import { CopyPanel, FilterPanel, FreezePanel, type SaveDefaultStatus } from "./control-panels";
@@ -19,6 +19,7 @@ import { useTransientStatus } from "./use-transient-status";
 
 type TableControlsProps = {
   controller: TableController;
+  getFilterResult: () => TableFilterResult;
   headingText?: string | null;
   onCopy: (format: CopyFormat) => Promise<void>;
   onFitColumns: () => void;
@@ -31,6 +32,7 @@ type TableControlsProps = {
 
 function TableControls({
   controller,
+  getFilterResult,
   headingText,
   onCopy,
   onFitColumns,
@@ -66,12 +68,9 @@ function TableControls({
   const { filterQuery, filterUsesRegularExpression, freeze, hiddenColumns, hiddenRows, isWrapped } =
     viewState;
   const hiddenCount = hiddenRows.length + hiddenColumns.length;
-  const filterResult = getTableFilterResult(table, {
-    rows: hiddenRows,
-    columns: hiddenColumns,
-    filterQuery,
-    filterUsesRegularExpression,
-  });
+  const result = getFilterResult();
+  const invalidRegularExpression = result === "invalidRegularExpression";
+  const filterResult = invalidRegularExpression ? null : result;
   const filterResultSummary = filterResult
     ? filterResult.visibleRows === filterResult.matchingRows
       ? translate("filterSummaryAllVisible", [filterResult.matchingRows, filterResult.totalRows])
@@ -335,7 +334,7 @@ function TableControls({
           filterInputRef={filterInputRef}
           filterQuery={filterQuery}
           filterRegularExpressionError={
-            filterUsesRegularExpression ? getFilterRegularExpressionError(filterQuery) : null
+            invalidRegularExpression ? translate("invalidRegularExpression") : null
           }
           filterUsesRegularExpression={filterUsesRegularExpression}
           resultSummary={filterResultSummary}

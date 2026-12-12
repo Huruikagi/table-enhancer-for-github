@@ -6,9 +6,13 @@ import {
   ORIGINAL_ROW_INDEX_DATA_ATTRIBUTE,
 } from "./constants";
 
+export function initializeOriginalRowIndex(row: HTMLTableRowElement, rowIndex: number): void {
+  row.dataset[ORIGINAL_ROW_INDEX_DATA_ATTRIBUTE] ??= String(rowIndex);
+}
+
 export function initializeOriginalRowIndexes(table: HTMLTableElement): void {
   for (const [rowIndex, row] of Array.from(table.rows).entries()) {
-    row.dataset[ORIGINAL_ROW_INDEX_DATA_ATTRIBUTE] ??= String(rowIndex);
+    initializeOriginalRowIndex(row, rowIndex);
   }
 }
 

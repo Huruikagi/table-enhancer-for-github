@@ -1,10 +1,9 @@
-import { translate } from "../../i18n";
 import {
   FILTERED_ROW_DATA_ATTRIBUTE,
   HIDDEN_COLUMN_DATA_ATTRIBUTE,
   HIDDEN_ROW_DATA_ATTRIBUTE,
 } from "../constants";
-import { getOriginalRowIndex, initializeOriginalRowIndexes, isHeaderRow } from "../row-dom";
+import { getOriginalRowIndex, initializeOriginalRowIndex, isHeaderRow } from "../row-dom";
 
 export type TableVisibility = {
   rows: readonly number[];
@@ -13,41 +12,18 @@ export type TableVisibility = {
   filterUsesRegularExpression?: boolean;
 };
 
-export type TableFilterResult = {
+type FilterCounts = {
   matchingRows: number;
   totalRows: number;
   visibleRows: number;
 };
 
-export function getFilterRegularExpressionError(filterQuery: string): string | null {
-  if (!filterQuery.trim()) {
-    return null;
-  }
-
-  try {
-    new RegExp(filterQuery, "i");
-    return null;
-  } catch {
-    return translate("invalidRegularExpression");
-  }
-}
-
-function isFilteredRow(
-  table: HTMLTableElement,
-  row: HTMLTableRowElement,
-  matchesFilter: ((text: string) => boolean) | null,
-): boolean {
-  if (!matchesFilter || isHeaderRow(table, row)) {
-    return false;
-  }
-
-  return !matchesFilter(row.textContent ?? "");
-}
+export type TableFilterResult = FilterCounts | "invalidRegularExpression" | null;
 
 function createFilterMatcher(
   filterQuery: string,
   filterUsesRegularExpression = false,
-): ((text: string) => boolean) | null {
+): ((text: string) => boolean) | "invalidRegularExpression" | null {
   if (!filterQuery.trim()) {
     return null;
   }
@@ -57,7 +33,7 @@ function createFilterMatcher(
       const regularExpression = new RegExp(filterQuery, "i");
       return (text) => regularExpression.test(text);
     } catch {
-      return null;
+      return "invalidRegularExpression";
     }
   }
 
@@ -65,57 +41,36 @@ function createFilterMatcher(
   return (text) => text.toLowerCase().includes(normalizedFilterQuery);
 }
 
-export function getTableFilterResult(
+export function applyTableVisibility(
   table: HTMLTableElement,
   visibility: TableVisibility,
-): TableFilterResult | null {
-  const filterQuery = visibility.filterQuery ?? "";
-  const matchesFilter = createFilterMatcher(filterQuery, visibility.filterUsesRegularExpression);
-
-  if (!matchesFilter) {
-    return null;
-  }
-
-  const hiddenRows = new Set(visibility.rows);
-  let matchingRows = 0;
-  let totalRows = 0;
-  let visibleRows = 0;
-
-  for (const row of Array.from(table.rows)) {
-    if (isHeaderRow(table, row)) {
-      continue;
-    }
-
-    totalRows += 1;
-    if (!matchesFilter(row.textContent ?? "")) {
-      continue;
-    }
-
-    matchingRows += 1;
-    if (!hiddenRows.has(getOriginalRowIndex(row))) {
-      visibleRows += 1;
-    }
-  }
-
-  return { matchingRows, totalRows, visibleRows };
-}
-
-export function applyTableVisibility(table: HTMLTableElement, visibility: TableVisibility): void {
-  initializeOriginalRowIndexes(table);
+): TableFilterResult {
   const hiddenRows = new Set(visibility.rows);
   const hiddenColumns = new Set(visibility.columns);
   const filterQuery = visibility.filterQuery ?? "";
   const matchesFilter = createFilterMatcher(filterQuery, visibility.filterUsesRegularExpression);
+  const counts = { matchingRows: 0, totalRows: 0, visibleRows: 0 };
   const columns = table.querySelectorAll<HTMLTableColElement>(":scope > colgroup > col");
 
-  for (const row of Array.from(table.rows)) {
-    if (hiddenRows.has(getOriginalRowIndex(row))) {
+  for (const [index, row] of Array.from(table.rows).entries()) {
+    initializeOriginalRowIndex(row, index);
+    const hidden = hiddenRows.has(getOriginalRowIndex(row));
+    if (hidden) {
       row.dataset[HIDDEN_ROW_DATA_ATTRIBUTE] = "true";
     } else {
       delete row.dataset[HIDDEN_ROW_DATA_ATTRIBUTE];
     }
 
-    if (isFilteredRow(table, row, matchesFilter)) {
+    let filtered = false;
+    if (typeof matchesFilter === "function" && !isHeaderRow(table, row)) {
+      counts.totalRows++;
+      filtered = !matchesFilter(row.textContent ?? "");
+      if (!filtered) {
+        counts.matchingRows++;
+        if (!hidden) counts.visibleRows++;
+      }
+    }
+    if (filtered) {
       row.dataset[FILTERED_ROW_DATA_ATTRIBUTE] = "true";
     } else {
       delete row.dataset[FILTERED_ROW_DATA_ATTRIBUTE];
@@ -133,4 +88,5 @@ export function applyTableVisibility(table: HTMLTableElement, visibility: TableV
   columns.forEach((column, columnIndex) => {
     column.style.display = hiddenColumns.has(columnIndex) ? "none" : "";
   });
+  return typeof matchesFilter === "function" ? counts : matchesFilter;
 }

@@ -8,7 +8,7 @@ import { applyTableFreeze } from "./features/freeze";
 import { updateColumnResizeValues } from "./features/resize";
 import { applyRowSelection } from "./features/row-selection";
 import { applyTableSort } from "./features/sort";
-import { applyTableVisibility } from "./features/visibility";
+import { applyTableVisibility, type TableFilterResult } from "./features/visibility";
 import type { TableViewState } from "./state";
 
 function applyTableWrap(table: HTMLTableElement, isWrapped: boolean): void {
@@ -23,7 +23,8 @@ export function reconcileTable(
   table: HTMLTableElement,
   previousState: TableViewState | null,
   state: TableViewState,
-): void {
+  previousFilterResult: TableFilterResult = null,
+): TableFilterResult {
   const sortChanged = !previousState || previousState.sort !== state.sort;
   const visibilityChanged =
     !previousState ||
@@ -43,8 +44,9 @@ export function reconcileTable(
     applyTableSort(table, state.sort);
   }
 
+  let filterResult = previousFilterResult;
   if (sortChanged || visibilityChanged) {
-    applyTableVisibility(table, {
+    filterResult = applyTableVisibility(table, {
       rows: state.hiddenRows,
       columns: state.hiddenColumns,
       filterQuery: state.filterQuery,
@@ -73,4 +75,5 @@ export function reconcileTable(
     applyTableFreeze(table, state.freeze);
     updateColumnResizeValues(table, state.columnWidths);
   }
+  return filterResult;
 }

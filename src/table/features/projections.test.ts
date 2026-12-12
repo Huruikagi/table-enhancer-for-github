@@ -4,7 +4,7 @@ import { applyTableColumnWidths } from "./column-widths";
 import { getVisibleTableData, serializeTableData } from "./copy";
 import { applyTableFreeze } from "./freeze";
 import { applyTableSort } from "./sort";
-import { applyTableVisibility, getTableFilterResult } from "./visibility";
+import { applyTableVisibility } from "./visibility";
 
 const STICKY_CELL_DATA_ATTRIBUTE = "githubTableEnhancerSticky";
 const FROZEN_ROW_BOUNDARY_DATA_ATTRIBUTE = "githubTableEnhancerFrozenRowBoundary";
@@ -26,37 +26,19 @@ describe("table DOM projections", () => {
     document.body.innerHTML = "";
   });
 
-  it("reads filter summaries without DOM writes before mounting or after sorting", () => {
+  it("counts matching and visible rows while applying visibility before and after sorting", () => {
     document.body.innerHTML = `
       <table><thead><tr><th>Runtime</th></tr></thead><tbody>
         <tr><td>Node.js</td></tr><tr><td>Ruby</td></tr><tr><td>Node.js LTS</td></tr>
       </tbody></table>
     `;
     const table = getTable();
-    const observer = new MutationObserver(() => undefined);
-    observer.observe(table, { attributes: true, childList: true, subtree: true });
-    try {
-      const visibility = { rows: [1], columns: [], filterQuery: "node" };
-      expect(getTableFilterResult(table, visibility)).toEqual({
-        matchingRows: 2,
-        totalRows: 3,
-        visibleRows: 1,
-      });
-      expect(observer.takeRecords()).toEqual([]);
-
-      applyTableSort(table, { column: 0, direction: "descending" });
-      applyTableVisibility(table, visibility);
-      observer.takeRecords();
-      expect(getTableFilterResult(table, visibility)).toEqual({
-        matchingRows: 2,
-        totalRows: 3,
-        visibleRows: 1,
-      });
-      expect(getVisibleTableData(table)).toEqual([["Runtime"], ["Node.js LTS"]]);
-      expect(observer.takeRecords()).toEqual([]);
-    } finally {
-      observer.disconnect();
-    }
+    const visibility = { rows: [1], columns: [], filterQuery: "node" };
+    const counts = { matchingRows: 2, totalRows: 3, visibleRows: 1 };
+    expect(applyTableVisibility(table, visibility)).toEqual(counts);
+    applyTableSort(table, { column: 0, direction: "descending" });
+    expect(applyTableVisibility(table, visibility)).toEqual(counts);
+    expect(getVisibleTableData(table)).toEqual([["Runtime"], ["Node.js LTS"]]);
   });
 
   it("restores applied widths and hidden columns after successful or failed Fit measurement", () => {

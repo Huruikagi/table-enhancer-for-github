@@ -30,3 +30,4 @@ export const STICKY_LEFT_PROPERTY = "--gte-sticky-left";
 export const STICKY_Z_INDEX_PROPERTY = "--gte-sticky-z-index";
 export const FOCUS_MODE_CONTROLS_HEIGHT_PROPERTY = "--gte-focus-mode-controls-height";
 export const MIN_COLUMN_WIDTH = 48;
+export const MAX_FREEZE_COUNT = 5;

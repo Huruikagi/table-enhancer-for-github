@@ -1,6 +1,7 @@
 import { type ComponentChildren, render } from "preact";
 import { useEffect, useState } from "preact/hooks";
 import { type MessageKey, translate } from "./i18n";
+import { MAX_FREEZE_COUNT } from "./table/constants";
 import { readGlobalFreezeDefault, saveGlobalFreezeDefault } from "./table/freeze-rule-storage";
 import {
   type HoverMode,
@@ -90,7 +91,7 @@ function Settings() {
                 <input
                   type="number"
                   min="0"
-                  max="5"
+                  max={MAX_FREEZE_COUNT}
                   step="1"
                   required
                   value={values?.[kind] ?? 0}

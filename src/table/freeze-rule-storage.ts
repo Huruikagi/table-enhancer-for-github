@@ -1,3 +1,4 @@
+import { MAX_FREEZE_COUNT } from "./constants";
 import type { FreezeOptions } from "./state";
 
 const FREEZE_RULE_SETTINGS_STORAGE_KEY = "githubTableEnhancerFreezeRuleSettings";
@@ -104,26 +105,24 @@ export async function saveHeadingFreezeRule(
   await storage.set({ [headingRuleKey(repository, headingText)]: options });
 }
 
+function isGlobalFreezeDefault(value: unknown): value is FreezeOptions {
+  return (
+    isFreezeOptions(value) &&
+    value.rows >= 0 &&
+    value.rows <= MAX_FREEZE_COUNT &&
+    value.columns >= 0 &&
+    value.columns <= MAX_FREEZE_COUNT
+  );
+}
+
 export async function readGlobalFreezeDefault(): Promise<FreezeOptions> {
   const items = await getStorageArea()?.get(GLOBAL_FREEZE_STORAGE_KEY);
   const value: unknown = items?.[GLOBAL_FREEZE_STORAGE_KEY];
-  return isFreezeOptions(value) &&
-    value.rows >= 0 &&
-    value.rows <= 5 &&
-    value.columns >= 0 &&
-    value.columns <= 5
-    ? value
-    : { rows: 0, columns: 0 };
+  return isGlobalFreezeDefault(value) ? value : { rows: 0, columns: 0 };
 }
 
 export async function saveGlobalFreezeDefault(value: FreezeOptions): Promise<void> {
-  if (
-    !isFreezeOptions(value) ||
-    value.rows < 0 ||
-    value.rows > 5 ||
-    value.columns < 0 ||
-    value.columns > 5
-  ) {
+  if (!isGlobalFreezeDefault(value)) {
     throw new Error("Invalid global freeze values");
   }
   const storage = getStorageArea();

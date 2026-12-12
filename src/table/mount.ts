@@ -2,6 +2,7 @@
  * Composes one table's controller, DOM interactions, Preact controls, and external adapters.
  * State transition rules remain in the controller and state modules.
  */
+import { MAX_FREEZE_COUNT } from "./constants";
 import { createTableController, type TableController } from "./controller";
 import { measureFitTableColumnWidths } from "./features/column-measurement";
 import { type CopyFormat, copyVisibleTable } from "./features/copy";
@@ -55,8 +56,8 @@ export function mountTableRuntime(
   options: TableRuntimeOptions = {},
 ): TableRuntime {
   const controller = createTableController({
-    rows: Math.min(table.rows.length, 5),
-    columns: Math.min(table.rows[0]?.cells.length ?? 0, 5),
+    rows: Math.min(table.rows.length, MAX_FREEZE_COUNT),
+    columns: Math.min(table.rows[0]?.cells.length ?? 0, MAX_FREEZE_COUNT),
   });
   let isDestroyed = false;
 
@@ -64,12 +65,12 @@ export function mountTableRuntime(
   installTableHideControls(table);
   installTableColumnResizeControls(table);
   installTableSortControls(table);
-  reconcileTable(table, null, controller.getState());
+  let filterResult = reconcileTable(table, null, controller.getState());
   const hover = installTableHover(table);
   const stopObservingHover = options.observeHoverMode?.(hover.setMode);
 
   const removeProjection = controller.subscribe((state, previousState) => {
-    reconcileTable(table, previousState, state);
+    filterResult = reconcileTable(table, previousState, state, filterResult);
     hover.refresh();
   });
   const handleClick = (event: MouseEvent): void => {
@@ -109,19 +110,16 @@ export function mountTableRuntime(
   const removeResizeBehavior = installColumnResizeBehavior(table, (widths) => {
     controller.dispatch({ type: "columnWidthsChanged", value: widths });
   });
+  const removeDefault = options.onRemoveDefault;
   const controls = createTableControls({
     controller,
+    getFilterResult: () => filterResult,
     headingText: options.headingText,
     settingsUrl: options.settingsUrl,
-    onRemoveDefault: options.onRemoveDefault
+    onRemoveDefault: removeDefault
       ? async () => {
-          // Removing a default is a user action; a late initial read must not restore it.
-          controller.dispatch({ type: "freezeChanged", value: controller.getState().freeze });
-          const previousFreeze = controller.getState().freeze;
-          const value = await options.onRemoveDefault?.();
-          if (!isDestroyed && value && controller.getState().freeze === previousFreeze) {
-            controller.dispatch({ type: "freezeChanged", value });
-          }
+          const applyGlobalDefault = controller.beginFreezeDefaultRemoval();
+          applyGlobalDefault(await removeDefault());
         }
       : undefined,
     onSelectRows: () => {

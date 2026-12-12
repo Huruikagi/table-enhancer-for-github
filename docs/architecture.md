@@ -115,8 +115,8 @@ Cross-feature DOM mutation order remains the responsibility of `reconcile.ts`.
 
 `row-dom.ts` owns shared row identity and read-only header/visibility queries. Mounting initializes
 row identities before installing controls; standalone sort and visibility projections also ensure
-identities exist before mutating the DOM. Filter summaries only read the DOM, including before
-mounting, and never initialize identity attributes during UI rendering.
+identities exist before using them. The visibility projection counts matching and visible rows
+as it filters them. The mount runtime retains that result for the toolbar across renders.
 
 Freeze reads applied column widths once per layout calculation and shares that snapshot across
 fixed cells. Widths without an applied value still use each cell's measured geometry.
@@ -188,8 +188,9 @@ Freeze defaults resolve at discovery: a repository/heading rule takes priority o
 default, with an explicit zero pair remaining an override. Global values use a separate local
 storage key so saving them cannot replace existing version-2 heading rules. The extension Options
 page edits global values; changes are read on the next table mount. Removing a heading rule is an
-injected operation that returns the global values. The mount runtime applies them immediately
-unless the user edited the table while the operation was pending. Reset remains a temporary view
+injected operation that returns the global values. The controller tracks a revision for Freeze
+edits, resets and removal requests. An initial default applies only at revision zero, and a
+removal result applies only at the revision at which the request started. Reset remains a temporary view
 operation and never deletes saved defaults.
 
 ## Testing boundaries

@@ -1,5 +1,5 @@
 import { act } from "preact/test-utils";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   clickButton,
   FILTERED_ROW_DATA_ATTRIBUTE,
@@ -35,11 +35,16 @@ describe("table row filtering", () => {
 
     wrapTable(table);
     clickButton("Filter");
+    const readRow = vi.spyOn(table.tBodies[0].rows[0], "textContent", "get");
     setFilterInput("node");
 
     expect(table.tHead?.rows[0]?.dataset[FILTERED_ROW_DATA_ATTRIBUTE]).toBeUndefined();
     expect(table.tBodies[0]?.rows[0]?.dataset[FILTERED_ROW_DATA_ATTRIBUTE]).toBeUndefined();
     expect(table.tBodies[0]?.rows[1]?.dataset[FILTERED_ROW_DATA_ATTRIBUTE]).toBe("true");
+    expect(readRow).toHaveBeenCalledTimes(1);
+    clickButton("Filter");
+    clickButton("Filter");
+    expect(readRow).toHaveBeenCalledTimes(1);
   });
 
   it("filters rows case-insensitively", () => {
