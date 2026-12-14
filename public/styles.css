@@ -7,6 +7,8 @@
   --gte-metadata-divider: var(--borderColor-muted, var(--color-border-muted, #d8dee4b3));
   --gte-metadata-muted: var(--fgColor-muted, var(--color-fg-muted, #59636e));
   --gte-metadata-subtle-bg: var(--bgColor-muted, var(--color-canvas-subtle, #f6f8fa));
+  /* Allow eight full-width Japanese characters plus button padding and borders. */
+  --gte-metadata-toggle-max-width: 120px;
   background: var(--bgColor-default, var(--color-canvas-default, #ffffff));
   border: 1px solid var(--gte-metadata-border);
   border-radius: 6px;
@@ -71,7 +73,7 @@
 }
 
 .github-table-enhancer-metadata[open]:has(> .gte-metadata-toggle-all) > summary {
-  padding-inline-end: 128px;
+  padding-inline-end: calc(var(--gte-metadata-toggle-max-width) + 16px);
 }
 
 .github-table-enhancer-metadata .gte-metadata-count {
@@ -101,7 +103,7 @@
   inset-block-start: 8px;
   inset-inline-end: 12px;
   line-height: 20px;
-  max-width: 112px;
+  max-width: var(--gte-metadata-toggle-max-width);
   overflow: hidden;
   padding: 1px 10px;
   position: absolute;

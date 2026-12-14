@@ -200,15 +200,30 @@ test("waits for matching embedded data and restores native markup across navigat
 
 test.describe("Japanese metadata", () => {
   test.use({ locale: "ja" });
-  test("localizes metadata labels", async ({ page }) => {
+  test("shows full Japanese metadata labels", async ({ page }, testInfo) => {
     await page.route(fixtureUrl, (route) =>
       route.fulfill({
-        body: fixture(plainTable, payload(flatLines, plainTable)),
+        body: fixture(nestedTable, payload(nestedLines, nestedTable)),
         contentType: "text/html",
       }),
     );
     await page.goto(fixtureUrl);
-    await expect(page.locator(`${metadataSelector} > summary`)).toHaveText("メタデータ2項目");
+    const view = page.locator(metadataSelector);
+    await expect(view.locator(":scope > summary")).toHaveText("メタデータ5項目");
+    const toggle = view.locator(".gte-metadata-toggle-all");
+    await expect(toggle).toHaveText("すべて展開");
+    await toggle.click();
+    await expect(toggle).toHaveText("すべて折りたたむ");
+    await page.setViewportSize({ width: 360, height: 760 });
+    await view.screenshot({ path: testInfo.outputPath("metadata-ja.png") });
+    const fits = await toggle.evaluate((button) => {
+      const text = document.createRange();
+      text.selectNodeContents(button);
+      const style = getComputedStyle(button);
+      const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      return text.getBoundingClientRect().width <= button.clientWidth - padding;
+    });
+    expect(fits).toBe(true);
   });
 });
 
