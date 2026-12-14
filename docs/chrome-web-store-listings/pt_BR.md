@@ -19,8 +19,8 @@ O Aprimorador de tabelas para GitHub adiciona controles compactos diretamente ac
 Mantenha-se orientado
 
 - Fixe as linhas de cabeçalho e as primeiras colunas enquanto rola a tabela.
-- Realce a linha e a coluna sob o ponteiro para acompanhar as células em tabelas largas.
-- Salve padrões de fixação por repositório e título para as tabelas que você consulta com frequência.
+- Escolha se deseja realçar a linha, a coluna, ambas ou nenhuma ao passar o ponteiro.
+- Defina padrões de fixação para todas as tabelas e gerencie exceções por repositório e título.
 
 Encontre o que importa
 
@@ -29,6 +29,7 @@ Encontre o que importa
 
 Adapte a visualização à sua tarefa
 
+- Escolha nas opções o layout inicial das tabelas e a exibição inicial dos metadados.
 - Ajuste a largura, quebre o texto ou redimensione as colunas para facilitar a leitura.
 - Abra uma tabela no modo de foco em tela inteira quando precisar de mais espaço.
 
@@ -39,10 +40,10 @@ Leve com você apenas a parte útil
 
 Leia os metadados do arquivo
 
-- Veja o frontmatter YAML compatível em um painel de metadados recolhível. Listas curtas aparecem como etiquetas, e propriedades aninhadas podem ser expandidas.
+- Veja o frontmatter YAML compatível em um painel de metadados recolhível. Listas curtas aparecem como etiquetas. Expanda ou recolha as propriedades aninhadas individualmente ou todas de uma vez.
 
-A extensão funciona somente nas páginas de visualização de arquivos Markdown do GitHub (`github.com/.../blob/...`). Ela não altera seus arquivos nem é executada em issues, pull requests, discussions ou páginas iniciais de repositórios.
+A extensão detecta a navegação no GitHub e aprimora tabelas e metadados somente nas visualizações de arquivos Markdown (`github.com/.../blob/...`). Ela preserva seus arquivos e a exibição de issues, pull requests, discussões e páginas iniciais de repositórios.
 
-Os padrões de fixação são armazenados localmente no Chrome. Nenhum dado do usuário é coletado, transmitido, vendido ou compartilhado.
+As preferências de exibição e os padrões de fixação são armazenados localmente no Chrome. Nenhum dado do usuário é coletado, transmitido, vendido ou compartilhado.
 
 O Aprimorador de tabelas para GitHub é um projeto independente e não é afiliado, patrocinado nem endossado pelo GitHub.

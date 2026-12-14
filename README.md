@@ -16,7 +16,7 @@ Issues and feature requests are welcome in English or Japanese.
 
 - Enhances tables only on GitHub Markdown blob file preview pages, such as `https://github.com/owner/repo/blob/main/docs/file.md`.
 - Leaves tables on issues, pull requests, discussions, repository README landing pages, and rendered Markdown outside GitHub blob views unchanged.
-- Shows confirmed YAML frontmatter as a collapsible property panel, including flat metadata. Short scalar lists appear as tags; nested mappings and longer lists can be expanded.
+- Shows confirmed YAML frontmatter as a collapsible property panel, including flat metadata. Short scalar lists appear as tags. Expand or collapse nested mappings and longer lists individually or all at once.
 - Identifies frontmatter using Markdown already loaded by the current GitHub page, including its embedded data or in-memory cache, with no additional requests. Unknown payloads, mismatched files or previews, and unsupported YAML keep their native display. Other nested tables and ambiguous leading key/value tables receive no table controls.
 - Loads content scripts on `https://github.com/*` to detect navigation into Markdown previews without a full reload. Table and metadata features activate only on Markdown blob pages. Display preferences and freeze defaults stay in local Chrome storage.
 - This project is not affiliated with, sponsored by, or endorsed by GitHub.
@@ -111,7 +111,7 @@ The local demo video is ignored by Git and is not included in the Pages deployme
 ## Behavior
 
 Markdown preview tables are wrapped in a horizontal scroll container so long cell content does not force every column to become narrow.
-Each table gets compact controls above it. The Freeze panel can temporarily freeze the first N displayed rows and the first N left columns, reset those values, and save defaults for tables that have a preceding heading. Saved defaults apply only to matching headings in the same GitHub repository.
+Each table gets compact controls above it. The Freeze panel can temporarily freeze the first N displayed rows and the first N left columns. Set global defaults in Options, or save an override for matching headings in the same repository. Choose **Use global default** to remove the override.
 
 Select rows opens checkboxes for the currently visible body rows, initially all checked. Use the header checkbox to select or clear all visible rows, then choose Show selected rows to hide unchecked rows. To keep only a few rows, clear all and check those rows; to hide a few, simply uncheck them. The table stays visible until you apply; Cancel or Escape discards the selection. Existing filters and hidden items are preserved. Column hide buttons appear on header cells. Hidden rows and columns are temporary and can be restored with Show hidden.
 

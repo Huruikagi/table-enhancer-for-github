@@ -214,7 +214,7 @@ The reset icon clears filters, sorting, hidden rows and columns, wrapping, fitte
 
 Under **Options → Initial display → Metadata**, choose **Expanded** (the default), **Collapsed**, or **GitHub default** to keep the original GitHub view. Save the settings and reopen or reload the file.
 
-When a Markdown file starts with supported YAML frontmatter, its properties appear in a collapsible **Metadata** panel. Select the panel heading to collapse or expand it. Short lists appear as tags; nested properties and longer lists can be expanded individually.
+When a Markdown file starts with supported YAML frontmatter, its properties appear in a collapsible **Metadata** panel. Select the panel heading to collapse or expand it. Short lists appear as tags. Open nested properties and longer lists individually, or select **Expand all** to open them together. Select **Collapse all** to close them while keeping the panel open.
 
 <details markdown="1">
 <summary>Why does some metadata keep GitHub’s original display?</summary>
