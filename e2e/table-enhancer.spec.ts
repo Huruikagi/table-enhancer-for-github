@@ -832,8 +832,45 @@ test("manages saved heading defaults from Options while the preview is open", as
   await expect(wrapper.getByLabel("Frozen columns")).toHaveValue("0");
 });
 
-test.describe("Japanese options", () => {
+test.describe("Japanese settings", () => {
   test.use({ locale: "ja" });
+
+  test("keeps Freeze actions aligned at GitHub's Markdown font size", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(fixtureUrl);
+    await page.addStyleTag({ content: ".markdown-body { font-size: 16px; }" });
+    const wrapper = page.locator(".github-table-enhancer-scroll").nth(1);
+    await wrapper.getByRole("button", { name: "固定", exact: true }).click();
+    const panel = wrapper.locator(".github-table-enhancer-controls-panel--freeze");
+    const reset = panel.getByRole("button", { name: "リセット" });
+    const save = panel.getByRole("button", { name: "保存", exact: true });
+    const restore = panel.getByRole("button", { name: "全体設定に戻す" });
+    await expect(restore).toHaveAttribute(
+      "title",
+      "「Long Table For Frozen Rows」の固定設定を解除して全体設定を使う",
+    );
+    const top = (element: Element) => element.getBoundingClientRect().top;
+    expect(await save.evaluate(top)).toBe(await reset.evaluate(top));
+    const panelHeight = () => panel.evaluate((element) => element.clientHeight);
+    const height = await panelHeight();
+    for (const button of [reset, save, restore]) {
+      await expect(button).toBeInViewport({ ratio: 1 });
+      expect(
+        await button.evaluate((element) => {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          return range.getClientRects().length;
+        }),
+      ).toBe(1);
+    }
+    await save.click();
+    await expect(panel.getByText("保存しました")).toBeVisible();
+    expect(await panelHeight()).toBe(height);
+    await restore.click();
+    await expect(panel.getByText("全体設定を適用しました")).toBeVisible();
+    expect(await panelHeight()).toBe(height);
+  });
+
   test("keeps the settings usable on narrow screens in dark mode", async ({
     page,
     context,

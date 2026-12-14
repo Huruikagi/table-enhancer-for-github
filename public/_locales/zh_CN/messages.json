@@ -28,6 +28,10 @@
     "message": "行数和列数可分别设为 0–5。下次加载时优先使用各标题的设置。"
   },
   "useGlobalDefault": { "message": "使用全局默认设置" },
+  "removeHeadingDefault": {
+    "message": "移除“$HEADING$”的已保存设置并使用全局默认设置",
+    "placeholders": { "heading": { "content": "$1" } }
+  },
   "globalDefaultApplied": { "message": "已应用全局默认设置" },
   "saveSettings": { "message": "保存设置" },
   "settingsLoadFailed": { "message": "无法加载设置。请刷新页面重试。" },

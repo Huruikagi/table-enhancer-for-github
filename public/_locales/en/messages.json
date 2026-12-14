@@ -30,6 +30,10 @@
     "message": "Choose 0–5 rows and columns. Saved heading defaults take priority on the next load."
   },
   "useGlobalDefault": { "message": "Use global default" },
+  "removeHeadingDefault": {
+    "message": "Remove the saved settings for “$HEADING$” and use the global default",
+    "placeholders": { "heading": { "content": "$1" } }
+  },
   "globalDefaultApplied": { "message": "Global default applied" },
   "saveSettings": { "message": "Save settings" },
   "settingsLoadFailed": { "message": "Could not load settings. Reload this page to try again." },

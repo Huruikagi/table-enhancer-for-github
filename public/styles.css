@@ -437,9 +437,18 @@ body.github-table-enhancer-focus-mode-open {
   cursor: default;
 }
 
-.github-table-enhancer-controls-panel button[aria-pressed="true"] {
+.github-table-enhancer-controls-panel .github-table-enhancer-freeze-save {
+  font-weight: 600;
+}
+
+.github-table-enhancer-controls-panel button[aria-pressed="true"],
+.github-table-enhancer-controls-panel .github-table-enhancer-freeze-save:enabled {
   background: var(--button-primary-bgColor-rest, var(--color-btn-primary-bg, #1f883d));
   color: var(--button-primary-fgColor-rest, var(--color-btn-primary-text, #ffffff));
+}
+
+.github-table-enhancer-freeze-save:enabled:hover {
+  background: var(--button-primary-bgColor-hover, var(--color-btn-primary-hover-bg, #1a7f37));
 }
 
 .github-table-enhancer-controls-panel [role="alert"] {
@@ -474,7 +483,35 @@ body.github-table-enhancer-focus-mode-open {
 }
 
 .github-table-enhancer-controls-panel--freeze {
-  max-width: calc(100vw - 16px);
+  align-items: stretch;
+  display: grid;
+  font-size: 13px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: min(100%, calc(100vw - 16px));
+  overflow-wrap: anywhere;
+  padding: 10px;
+  text-wrap: balance;
+  width: 292px;
+}
+
+.github-table-enhancer-controls-panel--freeze > button:only-of-type {
+  grid-column: 1 / -1;
+}
+
+.github-table-enhancer-freeze-defaults {
+  align-items: center;
+  border-block-start: 1px solid var(--borderColor-muted, var(--color-border-muted, #d8dee4));
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 12px;
+  gap: 8px;
+  grid-column: 1 / -1;
+  padding-block-start: 8px;
+}
+
+.github-table-enhancer-freeze-defaults a {
+  color: var(--fgColor-accent, var(--color-accent-fg, #0969da));
+  margin-inline-start: auto;
 }
 
 .github-table-enhancer-filter-query-row {
@@ -518,6 +555,12 @@ body.github-table-enhancer-focus-mode-open {
 
 .github-table-enhancer-controls-panel input[type="search"] {
   width: 180px;
+}
+
+.github-table-enhancer-controls-panel--freeze input {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
 }
 
 .markdown-body .github-table-enhancer-scroll > table {

@@ -32,6 +32,7 @@ The separate `pnpm demo:video` command records the store presentation scenario. 
 - When both embedded and cached source are unavailable, unsupported, or do not match the current preview, preserve the native frontmatter display. Leading key/value tables and nested tables stay free of table controls. No fallback network request should occur. Check the Network panel across reload and navigation: the extension must not initiate raw, styled, layout, or preview requests.
 - Each enhanced table should show a compact Freeze icon control above the table. Its accessible name and tooltip should be `Freeze`.
 - Opening the Freeze control should show a popup below the button with inputs for frozen rows and frozen columns. The focused input selects its existing value; valid Rows input moves focus to Columns, and valid Columns input moves focus to Save default when that button is available. Both values are capped at 5.
+- In Japanese at a 360px viewport, open **固定**. Check that **リセット** and **保存** share a row, **全体設定に戻す** fits on one line beside **全体の固定設定**, and the popup stays the same height after saving and restoring. Hover over **全体設定に戻す** to verify which heading's saved settings it removes.
 - Tables with a preceding heading should show a Save default button in the Freeze control. Saved defaults apply only within the current repository.
 - Tables without a preceding heading should not offer Save default.
 - Clicking Save default should persist the current rows and columns for the nearest preceding heading text.

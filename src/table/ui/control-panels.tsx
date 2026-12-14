@@ -265,6 +265,7 @@ export function FreezePanel({
       {headingText && onSaveDefault && (
         <button
           aria-live="polite"
+          className="github-table-enhancer-freeze-save"
           disabled={saveDefaultStatus === "saving" || removeDefaultStatus === "saving"}
           onClick={onSaveDefault}
           title={headingText}
@@ -277,27 +278,31 @@ export function FreezePanel({
           {saveDefaultStatus === "idle" && translate("saveDefault")}
         </button>
       )}
-      {onRemoveDefault && (
-        <button
-          type="button"
-          onClick={onRemoveDefault}
-          title={headingText ?? undefined}
-          disabled={saveDefaultStatus === "saving" || removeDefaultStatus === "saving"}
-          aria-live="polite"
-        >
-          {removeDefaultStatus === "saving"
-            ? translate("saving")
-            : removeDefaultStatus === "failed"
-              ? translate("failed")
-              : removeDefaultStatus === "saved"
-                ? translate("globalDefaultApplied")
-                : translate("useGlobalDefault")}
-        </button>
-      )}
-      {settingsUrl && (
-        <a href={settingsUrl} target="_blank" rel="noreferrer">
-          {translate("globalFreezeSettings")}
-        </a>
+      {(onRemoveDefault || settingsUrl) && (
+        <div className="github-table-enhancer-freeze-defaults">
+          {onRemoveDefault && (
+            <button
+              type="button"
+              onClick={onRemoveDefault}
+              title={headingText ? translate("removeHeadingDefault", [headingText]) : undefined}
+              disabled={saveDefaultStatus === "saving" || removeDefaultStatus === "saving"}
+              aria-live="polite"
+            >
+              {removeDefaultStatus === "saving"
+                ? translate("saving")
+                : removeDefaultStatus === "failed"
+                  ? translate("failed")
+                  : removeDefaultStatus === "saved"
+                    ? translate("globalDefaultApplied")
+                    : translate("useGlobalDefault")}
+            </button>
+          )}
+          {settingsUrl && (
+            <a href={settingsUrl} target="_blank" rel="noreferrer">
+              {translate("globalFreezeSettings")}
+            </a>
+          )}
+        </div>
       )}
     </div>
   );

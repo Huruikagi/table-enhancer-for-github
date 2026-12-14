@@ -30,6 +30,10 @@
     "message": "Escolha de 0 a 5 linhas e colunas. Ao recarregar, os padrões por título têm prioridade."
   },
   "useGlobalDefault": { "message": "Usar padrão global" },
+  "removeHeadingDefault": {
+    "message": "Remover as configurações salvas de “$HEADING$” e usar o padrão global",
+    "placeholders": { "heading": { "content": "$1" } }
+  },
   "globalDefaultApplied": { "message": "Padrão global aplicado" },
   "saveSettings": { "message": "Salvar configurações" },
   "settingsLoadFailed": {

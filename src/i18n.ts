@@ -26,6 +26,7 @@ export const englishMessages = {
   globalFreezeDescription:
     "Choose 0–5 rows and columns. Saved heading defaults take priority on the next load.",
   useGlobalDefault: "Use global default",
+  removeHeadingDefault: "Remove the saved settings for “$1” and use the global default",
   globalDefaultApplied: "Global default applied",
   saveSettings: "Save settings",
   settingsLoadFailed: "Could not load settings. Reload this page to try again.",

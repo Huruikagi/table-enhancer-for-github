@@ -28,6 +28,10 @@
     "message": "행과 열을 각각 0~5개로 지정하세요. 다음 로드 시 제목별 설정이 우선 적용됩니다."
   },
   "useGlobalDefault": { "message": "전체 기본 설정 사용" },
+  "removeHeadingDefault": {
+    "message": "“$HEADING$”에 저장된 설정을 삭제하고 전체 기본 설정 사용",
+    "placeholders": { "heading": { "content": "$1" } }
+  },
   "globalDefaultApplied": { "message": "전체 기본 설정 적용됨" },
   "saveSettings": { "message": "설정 저장" },
   "settingsLoadFailed": {

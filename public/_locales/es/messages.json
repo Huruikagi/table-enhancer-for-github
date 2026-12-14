@@ -30,6 +30,10 @@
     "message": "Elige de 0 a 5 filas y columnas. Al recargar, tienen prioridad los ajustes por encabezado."
   },
   "useGlobalDefault": { "message": "Usar valores globales" },
+  "removeHeadingDefault": {
+    "message": "Eliminar la configuración guardada de «$HEADING$» y usar los valores globales",
+    "placeholders": { "heading": { "content": "$1" } }
+  },
   "globalDefaultApplied": { "message": "Valores globales aplicados" },
   "saveSettings": { "message": "Guardar configuración" },
   "settingsLoadFailed": {

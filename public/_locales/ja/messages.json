@@ -29,7 +29,11 @@
   "globalFreezeDescription": {
     "message": "行・列はそれぞれ 0～5 で指定します。次回表示時に、見出しごとの設定が優先されます。"
   },
-  "useGlobalDefault": { "message": "見出し設定を解除して全体設定を使う" },
+  "useGlobalDefault": { "message": "全体設定に戻す" },
+  "removeHeadingDefault": {
+    "message": "「$HEADING$」の固定設定を解除して全体設定を使う",
+    "placeholders": { "heading": { "content": "$1" } }
+  },
   "globalDefaultApplied": { "message": "全体設定を適用しました" },
   "saveSettings": { "message": "設定を保存" },
   "settingsLoadFailed": {
