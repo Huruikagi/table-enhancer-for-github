@@ -18,11 +18,12 @@ Issues and feature requests are welcome in English or Japanese.
 - Leaves tables on issues, pull requests, discussions, repository README landing pages, and rendered Markdown outside GitHub blob views unchanged.
 - Shows confirmed YAML frontmatter as a collapsible property panel, including flat metadata. Short scalar lists appear as tags; nested mappings and longer lists can be expanded.
 - Identifies frontmatter using Markdown already loaded by the current GitHub page, including its embedded data or in-memory cache, with no additional requests. Unknown payloads, mismatched files or previews, and unsupported YAML keep their native display. Other nested tables and ambiguous leading key/value tables receive no table controls.
-- Loads content scripts on `https://github.com/*` to detect navigation into Markdown previews without a full reload. Table and metadata features activate only on Markdown blob pages; `storage` saves heading-based freeze defaults.
+- Loads content scripts on `https://github.com/*` to detect navigation into Markdown previews without a full reload. Table and metadata features activate only on Markdown blob pages. Display preferences and freeze defaults stay in local Chrome storage.
 - This project is not affiliated with, sponsored by, or endorsed by GitHub.
 
 ## Features
 
+- Lets you choose how tables and metadata open, preview hover and freeze settings, and manage saved heading defaults on the Options page.
 - Wraps Markdown preview tables in a horizontal scroll container so wide rows remain readable.
 - Highlights the row and column under the pointer, with a stronger tint on the current cell.
 - Adds a compact Freeze control for keeping the first N displayed rows or columns visible while scrolling.
@@ -121,7 +122,7 @@ Hover a column header to reveal its unsorted sort button. Once selected, the asc
 The Copy as control writes the current visible table view to the clipboard as Markdown, CSV, or TSV. Rows hidden manually, rows hidden by the current filter, and hidden columns are omitted from the copied output.
 
 Column resize handles appear on the table's header row. Dragging a handle changes that displayed column's width without changing the surrounding GitHub layout.
-The Fit control applies readable column widths and wrapping in one step, while Reset table view clears temporary table changes, including sorting, and returns the table to its initial display.
+The Fit control applies readable column widths and wrapping in one step. Reset table view clears temporary changes, wrapping, widths and freezing for the current view. Saved defaults apply again when you reopen or reload the file.
 
 The Expand control opens the current table in a full-window Focus mode while preserving filters, hidden rows and columns, wrapping, fitted widths, resized columns, and freeze settings. Click Close or press Escape to return to the GitHub file view.
 

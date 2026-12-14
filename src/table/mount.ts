@@ -2,6 +2,7 @@
  * Composes one table's controller, DOM interactions, Preact controls, and external adapters.
  * State transition rules remain in the controller and state modules.
  */
+import type { DisplaySettings } from "../display-settings";
 import { MAX_FREEZE_COUNT } from "./constants";
 import { createTableController, type TableController } from "./controller";
 import { measureFitTableColumnWidths } from "./features/column-measurement";
@@ -35,6 +36,7 @@ import type { FreezeOptions } from "./state";
 import { createTableControls, destroyTableControls } from "./ui/controls";
 
 export type TableRuntimeOptions = {
+  initialView?: DisplaySettings["table"];
   observeHoverMode?: typeof observeHoverMode;
   copy?: (table: HTMLTableElement, format: CopyFormat) => Promise<void>;
   defaultValuesPromise?: Promise<FreezeOptions | null> | null;
@@ -111,6 +113,11 @@ export function mountTableRuntime(
     controller.dispatch({ type: "columnWidthsChanged", value: widths });
   });
   const removeDefault = options.onRemoveDefault;
+  const fitColumns = () => {
+    controller.dispatch({ type: "fitApplied", widths: measureFitTableColumnWidths(table) });
+  };
+  if (options.initialView === "fit") fitColumns();
+  if (options.initialView === "wrap") controller.dispatch({ type: "wrapChanged", value: true });
   const controls = createTableControls({
     controller,
     getFilterResult: () => filterResult,
@@ -127,12 +134,7 @@ export function mountTableRuntime(
       table.querySelector<HTMLInputElement>(`.${ROW_SELECTION_CLASS}`)?.focus();
     },
     onCopy: (format) => (options.copy ?? copyVisibleTable)(table, format),
-    onFitColumns: () => {
-      controller.dispatch({
-        type: "fitApplied",
-        widths: measureFitTableColumnWidths(table),
-      });
-    },
+    onFitColumns: fitColumns,
     onSaveDefault: options.onSaveDefault
       ? () => options.onSaveDefault?.(controller.getState().freeze) ?? Promise.resolve()
       : undefined,

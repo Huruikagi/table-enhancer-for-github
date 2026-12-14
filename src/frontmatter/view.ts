@@ -107,10 +107,13 @@ function createExpandToggle(root: HTMLDetailsElement): HTMLButtonElement | null 
   return button;
 }
 
-export function createMetadataView(values: Map<string, MetadataValue>): HTMLDetailsElement {
+export function createMetadataView(
+  values: Map<string, MetadataValue>,
+  expanded = true,
+): HTMLDetailsElement {
   const details = document.createElement("details");
   details.className = METADATA_CLASS;
-  details.open = true;
+  details.open = expanded;
   const summary = document.createElement("summary");
   summary.append(document.createTextNode(translate("metadata")));
   const count = document.createElement("span");

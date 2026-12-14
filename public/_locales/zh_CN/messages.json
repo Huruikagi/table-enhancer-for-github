@@ -7,8 +7,25 @@
   "hoverColumn": { "message": "仅列" },
   "hoverOff": { "message": "关闭" },
   "globalFreezeSettings": { "message": "全局冻结设置" },
+  "initialDisplay": { "message": "初始显示" },
+  "displayHelp": { "message": "打开或重新加载文件时生效。" },
+  "tableLayout": { "message": "表格布局" },
+  "normalLayout": { "message": "常规" },
+  "fitLayout": { "message": "自动调整列宽并换行" },
+  "metadataExpanded": { "message": "展开" },
+  "metadataCollapsed": { "message": "折叠" },
+  "metadataNative": { "message": "GitHub 默认显示" },
+  "hoverHelp": { "message": "更改也会立即应用于已打开的表格。" },
+  "headingDefaults": { "message": "按标题保存的固定设置" },
+  "headingHelp": {
+    "message": "适用于同一仓库中标题相同的表格。删除后，下次加载时将使用全局设置。"
+  },
+  "noHeadingDefaults": { "message": "在表格的“冻结”菜单中保存默认值，即可在此处添加规则。" },
+  "deleteRule": { "message": "删除" },
+  "confirmDelete": { "message": "要删除此标题的固定设置吗？" },
+  "deletedRule": { "message": "已删除标题的固定设置" },
   "globalFreezeDescription": {
-    "message": "所有表格的默认冻结行数和列数。已保存的标题设置优先。更改将在下次打开或刷新页面时生效。"
+    "message": "行数和列数可分别设为 0–5。下次加载时优先使用各标题的设置。"
   },
   "useGlobalDefault": { "message": "使用全局默认设置" },
   "globalDefaultApplied": { "message": "已应用全局默认设置" },

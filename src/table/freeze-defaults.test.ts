@@ -17,6 +17,7 @@ import {
 } from "../test/table-fixture";
 import { wrapTable } from "./enhancer";
 import {
+  listHeadingRules,
   readEffectiveFreezeDefault,
   readGlobalFreezeDefault,
   readHeadingFreezeRule,
@@ -30,6 +31,30 @@ import type { FreezeOptions } from "./state";
 useTableFixture();
 
 describe("saved heading freeze defaults", () => {
+  it("lists effective heading rules across repositories, including zeros and legacy entries", async () => {
+    const original = { rows: 1, columns: 2 };
+    const zero = { rows: 0, columns: 0 };
+    installFakeChromeStorage({
+      [FREEZE_RULE_SETTINGS_STORAGE_KEY]: {
+        version: 2,
+        repositoryRules: {
+          "a/repo": { Matrix: original, Removed: original },
+          "b/repo": { Matrix: original },
+        },
+      },
+      "githubTableEnhancerHeadingFreeze:bad": original,
+      "githubTableEnhancerHeadingFreeze:[]": original,
+      githubTableEnhancerGlobalFreeze: original,
+    });
+    await saveHeadingFreezeRule("a/repo", "Matrix", zero);
+    await removeHeadingFreezeRule("a/repo", "Removed");
+    await saveHeadingFreezeRule("c/repo", '表, "A"', original);
+    expect(await listHeadingRules()).toEqual([
+      { repository: "a/repo", heading: "Matrix", values: zero },
+      { repository: "b/repo", heading: "Matrix", values: original },
+      { repository: "c/repo", heading: '表, "A"', values: original },
+    ]);
+  });
   it("ignores a late initial heading read once removal starts", async () => {
     renderMarkdownTables("<table><tbody><tr><td>one</td></tr></tbody></table>");
     let finishInitial!: (value: FreezeOptions) => void;

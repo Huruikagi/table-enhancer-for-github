@@ -65,6 +65,86 @@ function fixture(table: string, data?: unknown): string {
   </style></head><body><react-app>${json}<article class="markdown-body"><markdown-accessiblity-table>${table}</markdown-accessiblity-table>${body}</article></react-app></body></html>`;
 }
 
+test("applies initial layouts and metadata preferences only on opening a preview", async ({
+  page,
+  context,
+}) => {
+  await page.route(fixtureUrl, (route) =>
+    route.fulfill({
+      body: fixture(nestedTable, payload(nestedLines, nestedTable)),
+      contentType: "text/html",
+    }),
+  );
+  await page.goto(fixtureUrl);
+  const table = page.locator("#body-table");
+  const view = page.locator(metadataSelector);
+  const wrapped = "data-github-table-enhancer-wrapped-columns";
+  const resized = "data-github-table-enhancer-resized-columns";
+  await page.getByRole("button", { name: "Freeze", exact: true }).click();
+  const opened = context.waitForEvent("page");
+  await page.getByRole("link", { name: "Global freeze settings" }).click();
+  const options = await opened;
+  const form = options.getByRole("form", { name: "Initial display" });
+  const metadata = form.getByLabel("Metadata");
+  const save = form.getByRole("button", { name: "Save settings" });
+  await expect(form.getByRole("radio", { name: "Normal" })).toBeChecked();
+  await expect(metadata).toHaveValue("expanded");
+  await form.getByRole("radio", { name: "Wrap", exact: true }).check();
+  await metadata.selectOption("collapsed");
+  await save.click();
+  await expect(form.getByRole("status")).toHaveText("Saved");
+  await expect(view).toHaveAttribute("open");
+  await expect(table).not.toHaveAttribute(wrapped, "true");
+  await page.reload();
+  await expect(table).toHaveAttribute(wrapped, "true");
+  await expect(table).not.toHaveAttribute(resized, "true");
+  await expect(view).toBeVisible();
+  await expect(view).not.toHaveAttribute("open");
+  await view.locator(":scope > summary").click();
+  await expect(view).toHaveAttribute("open");
+  await form.getByRole("radio", { name: "Auto-fit and wrap" }).check();
+  await metadata.selectOption("native");
+  await save.click();
+  await expect(form.getByRole("status")).toHaveText("Saved");
+  await options.reload();
+  await expect(metadata).toHaveValue("native");
+  await expect(form.getByRole("radio", { name: "Auto-fit and wrap" })).toBeChecked();
+  await page.reload();
+  await expect(table).toHaveAttribute(resized, "true");
+  await expect(table).toHaveAttribute(wrapped, "true");
+  await expect(page.locator(nativeSelector)).toBeVisible();
+  await expect(view).toHaveCount(0);
+  await expect(page.locator(".github-table-enhancer-scroll")).toHaveCount(1);
+  await page.getByRole("button", { name: "Reset table view" }).click();
+  await expect(table).not.toHaveAttribute(wrapped, "true");
+  await expect(table).not.toHaveAttribute(resized, "true");
+  await page.reload();
+  await expect(table).toHaveAttribute(resized, "true");
+  // A client-side file change must pick up the latest choice without a full reload.
+  await form.getByRole("radio", { name: "Normal" }).check();
+  await metadata.selectOption("expanded");
+  await save.click();
+  await expect(form.getByRole("status")).toHaveText("Saved");
+  await page.evaluate(
+    ({ html, data }) => {
+      history.pushState({}, "", "next.md");
+      const article = document.querySelector("article");
+      const script = document.querySelector('script[data-target="react-app.embeddedData"]');
+      if (!article || !script) throw new Error("Missing fixture");
+      script.textContent = JSON.stringify(data);
+      article.innerHTML = html;
+    },
+    {
+      html: `<markdown-accessiblity-table>${plainTable}</markdown-accessiblity-table>${body}`,
+      data: payload(flatLines, plainTable, "next.md"),
+    },
+  );
+  await expect(view).toHaveAttribute("open");
+  await expect(table).toHaveAttribute("data-github-table-enhancer", "true");
+  await expect(table).not.toHaveAttribute(wrapped, "true");
+  await expect(table).not.toHaveAttribute(resized, "true");
+});
+
 for (const shape of ["flat", "nested"] as const) {
   test(`shows ${shape} frontmatter without additional requests`, async ({ page }, testInfo) => {
     const table = shape === "flat" ? plainTable : nestedTable;

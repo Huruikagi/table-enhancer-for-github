@@ -90,7 +90,8 @@ export function installFakeChromeStorage(
     value: {
       storage: {
         local: {
-          async get(key: string): Promise<Record<string, unknown>> {
+          async get(key?: string): Promise<Record<string, unknown>> {
+            if (key === undefined) return { ...storage };
             return { [key]: storage[key] };
           },
           async set(items: Record<string, unknown>): Promise<void> {

@@ -15,6 +15,10 @@ The separate `pnpm demo:video` command records the store presentation scenario. 
 
 ## Expected Behavior
 
+- Open Options and check that the table diagrams, hover and freeze previews, and saved heading settings fit a narrow window in light and dark mode. Use the keyboard to select a layout and save it.
+- Reload this file after each **Initial display** choice. **Normal** leaves widths and wrapping untouched, **Wrap** enables wrapping alone, and **Auto-fit and wrap** also sets column widths. Reset clears the current view until the next load. Saving a choice must leave already-open tables unchanged.
+- Try **Expanded**, **Collapsed** and **GitHub default** for Metadata. Reload after saving. A collapsed panel should still open manually, and GitHub's native view should have no extra controls. Restore **Normal** and **Expanded** before the other checks.
+- Save a heading default from a table, then edit its row and column counts in **Saved heading defaults**. Verify the change after reload. Cancel a deletion, then confirm it and reload to verify the global values apply. Check that other headings are unaffected.
 - Each table should remain readable inside the GitHub Markdown preview.
 - Wide tables should scroll horizontally instead of forcing every column to become narrow.
 - Normal-width tables should still look like regular GitHub Markdown tables.

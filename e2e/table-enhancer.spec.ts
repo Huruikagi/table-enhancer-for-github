@@ -795,6 +795,76 @@ test("global defaults, explicit zero heading overrides, and removal persist acro
   await expect(options.getByLabel("Frozen rows")).toHaveValue("1");
 });
 
+test("manages saved heading defaults from Options while the preview is open", async ({
+  page,
+  context,
+}) => {
+  await page.goto(fixtureUrl);
+  const wrapper = page.locator(".github-table-enhancer-scroll").first();
+  const freeze = wrapper.getByRole("button", { name: "Freeze", exact: true });
+  await freeze.click();
+  const opened = context.waitForEvent("page");
+  await wrapper.getByRole("link", { name: "Global freeze settings" }).click();
+  const options = await opened;
+  const rules = options.getByRole("region", { name: /Saved heading defaults/ });
+  await expect(rules).toContainText("Save default");
+  await wrapper.getByLabel("Frozen rows").fill("1");
+  await wrapper.getByRole("button", { name: "Save default", exact: true }).click();
+  const rule = rules.getByRole("form", {
+    name: /owner\/github-table-enhancer.*Wide Release Matrix/,
+  });
+  await expect(rule.getByLabel("Frozen rows")).toHaveValue("1");
+  await rule.getByLabel("Frozen columns").fill("2");
+  await rule.getByRole("button", { name: "Save default" }).click();
+  await expect(rule.getByRole("status")).toHaveText("Saved");
+  await page.reload();
+  await freeze.click();
+  await expect(wrapper.getByLabel("Frozen columns")).toHaveValue("2");
+  const remove = rule.getByRole("button", { name: "Delete" });
+  options.once("dialog", (dialog) => dialog.dismiss());
+  await remove.click();
+  await expect(rule).toBeVisible();
+  options.once("dialog", (dialog) => dialog.accept());
+  await remove.click();
+  await expect(rule).toHaveCount(0);
+  await page.reload();
+  await freeze.click();
+  await expect(wrapper.getByLabel("Frozen columns")).toHaveValue("0");
+});
+
+test.describe("Japanese options", () => {
+  test.use({ locale: "ja" });
+  test("keeps the settings usable on narrow screens in dark mode", async ({
+    page,
+    context,
+  }, testInfo) => {
+    await page.goto(fixtureUrl);
+    const wrapper = page.locator(".github-table-enhancer-scroll").first();
+    await wrapper.getByRole("button", { name: "固定", exact: true }).click();
+    await wrapper.getByRole("button", { name: "保存", exact: true }).click();
+    const opened = context.waitForEvent("page");
+    await wrapper.getByRole("link", { name: "全体の固定設定" }).click();
+    const options = await opened;
+    await expect(options.getByRole("radio", { name: "通常" })).toBeChecked();
+    await expect(options.getByText("Wide Release Matrix")).toBeVisible();
+    await options.getByRole("radio", { name: "通常" }).press("ArrowRight");
+    await expect(options.getByRole("radio", { name: "折り返し", exact: true })).toBeChecked();
+    await options.keyboard.press("ArrowRight");
+    await expect(options.getByRole("radio", { name: "列幅を自動調整して折り返す" })).toBeChecked();
+    await options
+      .getByRole("form", { name: "全体の固定設定" })
+      .getByLabel("固定する行数")
+      .fill("1");
+    await options.screenshot({ path: testInfo.outputPath("desktop.png"), fullPage: true });
+    await options.emulateMedia({ colorScheme: "dark" });
+    await options.setViewportSize({ width: 360, height: 740 });
+    await expect(options.getByLabel("メタデータ")).toBeVisible();
+    await expect(options.getByRole("button", { name: "削除" })).toBeVisible();
+    expect(await options.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+    await options.screenshot({ path: testInfo.outputPath("mobile.png"), fullPage: true });
+  });
+});
+
 test("saves freeze defaults and reapplies them after reload", async ({ page }) => {
   await page.goto(fixtureUrl);
 

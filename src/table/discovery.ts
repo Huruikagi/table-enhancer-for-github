@@ -1,3 +1,4 @@
+import type { DisplaySettings } from "../display-settings";
 import { isMetadataTable } from "../frontmatter/runtime";
 import { isMarkdownBlobPage } from "../page-navigation";
 import { TABLE_WRAPPER_CLASS } from "./constants";
@@ -48,7 +49,10 @@ export function findPreviousHeadingText(table: HTMLTableElement): string | null 
   return previousHeadingText;
 }
 
-export function wrapTable(table: HTMLTableElement): void {
+export function wrapTable(
+  table: HTMLTableElement,
+  initialView: DisplaySettings["table"] = "normal",
+): void {
   // Metadata has its own property view or native fallback. Other nested table
   // groups stay native so parent and child controls cannot interfere.
   if (
@@ -83,6 +87,7 @@ export function wrapTable(table: HTMLTableElement): void {
   }
 
   const runtime = mountManagedTable(table, {
+    initialView,
     observeHoverMode: globalThis.chrome?.storage?.local?.onChanged ? observeHoverMode : undefined,
     defaultValuesPromise: readEffectiveFreezeDefault(repository, headingText),
     settingsUrl: typeof chrome !== "undefined" ? chrome.runtime?.getURL("options.html") : undefined,
@@ -99,7 +104,10 @@ export function wrapTable(table: HTMLTableElement): void {
   wrapper.insertBefore(runtime.controls, table);
 }
 
-export function enhanceMarkdownTables(root: ParentNode): void {
+export function enhanceMarkdownTables(
+  root: ParentNode,
+  initialView: DisplaySettings["table"] = "normal",
+): void {
   if (!isMarkdownBlobPage()) {
     return;
   }
@@ -111,5 +119,5 @@ export function enhanceMarkdownTables(root: ParentNode): void {
     tables.unshift(markdownContainer);
   }
 
-  tables.forEach(wrapTable);
+  for (const table of tables) wrapTable(table, initialView);
 }

@@ -1,11 +1,12 @@
+import { type DisplaySettings, defaultDisplay } from "./display-settings";
 import { EMBEDDED_DATA_SELECTOR, reconcileFrontmatter } from "./frontmatter/runtime";
 import { isMarkdownBlobPage, observePageNavigation } from "./page-navigation";
 import { enhanceMarkdownTables } from "./table/discovery";
 import { destroyDetachedTableRuntimes } from "./table/lifecycle";
 
-export function enhanceTables(root: ParentNode = document): void {
-  reconcileFrontmatter();
-  enhanceMarkdownTables(root);
+export function enhanceTables(root: ParentNode = document, display = defaultDisplay): void {
+  reconcileFrontmatter(undefined, display.metadata);
+  enhanceMarkdownTables(root, display.table);
 }
 
 function collectArticles(node: Node, articles: Set<HTMLElement>): void {
@@ -28,11 +29,17 @@ function containsEmbeddedData(node: Node): boolean {
 }
 
 /** Routes page mutations to metadata reconciliation, discovery, and runtime cleanup. */
-export function startTableEnhancer(): Pick<MutationObserver, "disconnect"> {
+export function startTableEnhancer(
+  getDisplay: () => DisplaySettings = () => defaultDisplay,
+): Pick<MutationObserver, "disconnect"> {
   let pathname = window.location.pathname;
+  let display = getDisplay();
   const stopNavigation = observePageNavigation(() => {
-    pathname = window.location.pathname;
-    enhanceTables();
+    if (pathname !== window.location.pathname) {
+      pathname = window.location.pathname;
+      display = getDisplay();
+    }
+    enhanceTables(document, display);
   });
   const observer = new MutationObserver((mutations) => {
     const articles = new Set<HTMLElement>();
@@ -43,6 +50,7 @@ export function startTableEnhancer(): Pick<MutationObserver, "disconnect"> {
     const navigated = pathname !== window.location.pathname;
     if (navigated) {
       pathname = window.location.pathname;
+      display = getDisplay();
       sourceScopes.add(document);
     }
     // Scripts stay available on other GitHub routes only to catch navigation.
@@ -79,10 +87,10 @@ export function startTableEnhancer(): Pick<MutationObserver, "disconnect"> {
         articles.add(article);
       }
     }
-    if (articles.size > 0) reconcileFrontmatter(articles);
+    if (articles.size > 0) reconcileFrontmatter(articles, display.metadata);
     for (const node of removed) destroyDetachedTableRuntimes(node);
-    if (navigated) enhanceMarkdownTables(document);
-    else for (const node of added) if (node.isConnected) enhanceMarkdownTables(node);
+    if (navigated) enhanceMarkdownTables(document, display.table);
+    else for (const node of added) if (node.isConnected) enhanceMarkdownTables(node, display.table);
   });
 
   observer.observe(document.documentElement, {
@@ -90,7 +98,7 @@ export function startTableEnhancer(): Pick<MutationObserver, "disconnect"> {
     subtree: true,
     characterData: true,
   });
-  enhanceTables();
+  enhanceTables(document, display);
   return {
     disconnect: () => {
       observer.disconnect();

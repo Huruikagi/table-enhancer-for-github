@@ -108,7 +108,9 @@ Open **Global freeze settings** in the Freeze panel (or the extension's Options 
 
 If a table has a preceding heading, choose **Save default** to remember those freeze values for tables under the same heading in the same GitHub repository. Defaults are stored locally in your browser and can be changed at any time; they do not apply to other repositories, even when the heading text matches. A saved heading default overrides both global values, including an explicit 0 rows and 0 columns.
 
-Choose **Use global default** to delete that heading's saved override and immediately apply the global values to the current table. Other already-open tables use the updated settings on their next page load. **Reset** only clears the current view; it does not delete saved defaults.
+Choose **Use global default** to delete that heading's saved override and immediately apply the global values to the current table. Other already-open tables use the updated settings on their next page load. **Reset** only clears the current view and keeps saved defaults.
+
+To manage several headings, open **Options** and find **Saved heading defaults**. Each entry shows its repository and heading. Edit the counts and choose **Save default**, or choose **Delete** and confirm to use global values again. Reload open previews to see the changes.
 
 <details markdown="1">
 <summary>Updating from a version with older freeze defaults?</summary>
@@ -118,6 +120,8 @@ Older defaults were saved by heading text alone. Save your default again to asso
 </details>
 
 ## Fit, wrap, and resize columns
+
+Under **Options → Initial display**, choose **Normal** (the default), **Wrap**, or **Auto-fit and wrap**. Select **Save settings** to use this layout the next time you open or reload a file.
 
 Use **Fit** to apply readable widths to the displayed columns and wrap long content. Use **Wrap** to turn wrapping on or off without recalculating widths. You can also drag a column edge in the header row to choose a width yourself.
 
@@ -198,7 +202,7 @@ This makes it easy to paste a focused subset into a comment, spreadsheet, or ano
 
 ## Reset a table view
 
-The reset icon returns the table to its initial display state. It clears temporary filters, sorting, hidden rows and columns, wrapping, fitted or resized widths, and freeze settings. Saved heading defaults are not deleted.
+The reset icon clears filters, sorting, hidden rows and columns, wrapping, fitted or resized widths, and freezing for the current view. Your saved layout and freeze defaults apply again when you reopen or reload the file.
 
 <div class="note" markdown="1">
 
@@ -207,6 +211,8 @@ The reset icon returns the table to its initial display state. It clears tempora
 </div>
 
 ## Read YAML frontmatter
+
+Under **Options → Initial display → Metadata**, choose **Expanded** (the default), **Collapsed**, or **GitHub default** to keep the original GitHub view. Save the settings and reopen or reload the file.
 
 When a Markdown file starts with supported YAML frontmatter, its properties appear in a collapsible **Metadata** panel. Select the panel heading to collapse or expand it. Short lists appear as tags; nested properties and longer lists can be expanded individually.
 
@@ -230,7 +236,7 @@ Check that you have opened the rendered preview of a Markdown **file**, with `/b
 <details markdown="1">
 <summary>Will this change my file or save my filters?</summary>
 
-Your source Markdown stays unchanged. Filters, sorting, hidden items, widths, and wrapping are temporary. Hover highlighting preferences, global freeze settings and freeze values explicitly saved with **Save default** are remembered locally. Saved heading defaults apply to matching headings in the same repository.
+Your source Markdown stays unchanged. Changes made with the table controls are temporary unless you save a freeze default. Initial display choices, hover highlighting, and global and heading-specific freeze defaults are stored locally. Saved heading defaults apply to matching headings in the same repository.
 
 </details>
 

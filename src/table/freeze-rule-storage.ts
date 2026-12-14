@@ -15,6 +15,12 @@ export type FreezeRuleSettings = {
   repositoryRules: Record<string, Record<string, FreezeOptions>>;
 };
 
+export type HeadingRule = {
+  repository: string;
+  heading: string;
+  values: FreezeOptions;
+};
+
 function getStorageArea(): chrome.storage.StorageArea | null {
   return typeof chrome === "undefined" ? null : chrome.storage.local;
 }
@@ -35,7 +41,7 @@ function normalizeSettings(value: unknown): FreezeRuleSettings {
   }
 
   const settings = value as Partial<FreezeRuleSettings>;
-  const repositoryRules: Record<string, Record<string, FreezeOptions>> = {};
+  const repositoryRules: Record<string, Record<string, FreezeOptions>> = Object.create(null);
 
   if (
     settings.version === 2 &&
@@ -47,7 +53,7 @@ function normalizeSettings(value: unknown): FreezeRuleSettings {
         continue;
       }
 
-      const headingRules: Record<string, FreezeOptions> = {};
+      const headingRules: Record<string, FreezeOptions> = Object.create(null);
 
       for (const [headingText, options] of Object.entries(rules)) {
         if (isFreezeOptions(options)) {
@@ -62,6 +68,55 @@ function normalizeSettings(value: unknown): FreezeRuleSettings {
   }
 
   return { version: 2, repositoryRules };
+}
+
+export async function listHeadingRules(): Promise<HeadingRule[]> {
+  const items = await chrome.storage.local.get();
+  const { repositoryRules } = normalizeSettings(items[FREEZE_RULE_SETTINGS_STORAGE_KEY]);
+  const rules: HeadingRule[] = [];
+  for (const [repository, headings] of Object.entries(repositoryRules)) {
+    for (const [heading, values] of Object.entries(headings)) {
+      // A newer entry (including a deletion) always shadows the legacy value.
+      if (items[headingRuleKey(repository, heading)] === undefined) {
+        rules.push({ repository, heading, values });
+      }
+    }
+  }
+  for (const [key, values] of Object.entries(items)) {
+    if (!key.startsWith(HEADING_RULE_PREFIX) || !isFreezeOptions(values)) continue;
+    let pair: unknown;
+    try {
+      pair = JSON.parse(key.slice(HEADING_RULE_PREFIX.length));
+    } catch {
+      continue;
+    }
+    if (!Array.isArray(pair) || pair.length !== 2) continue;
+    const [repository, heading] = pair;
+    if (
+      typeof repository === "string" &&
+      typeof heading === "string" &&
+      headingRuleKey(repository, heading) === key
+    ) {
+      rules.push({ repository, heading, values });
+    }
+  }
+  return rules.sort(
+    (a, b) => a.repository.localeCompare(b.repository) || a.heading.localeCompare(b.heading),
+  );
+}
+
+export function observeHeadingRules(refresh: () => void): () => void {
+  const changes = chrome.storage.local.onChanged;
+  const onChanged = (items: Record<string, chrome.storage.StorageChange>) => {
+    if (
+      Object.keys(items).some(
+        (key) => key.startsWith(HEADING_RULE_PREFIX) || key === FREEZE_RULE_SETTINGS_STORAGE_KEY,
+      )
+    )
+      refresh();
+  };
+  changes.addListener(onChanged);
+  return () => changes.removeListener(onChanged);
 }
 
 async function readLegacyFreezeRuleSettings(): Promise<FreezeRuleSettings> {

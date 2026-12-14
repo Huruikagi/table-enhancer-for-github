@@ -43,7 +43,7 @@ The cache projection uses a separate `data-gte-metadata-source` script marker
 and follows the same mutation routing as legacy embedded JSON.
 
 `view.ts` renders values using text nodes, definition lists and native details
-elements. Top-level properties are open, nested collections are collapsed, and
+elements. Top-level properties are open by default, nested collections are collapsed, and
 short scalar lists use tags. When nested collections exist, a header button expands or collapses them
 all at once; it keeps no state beyond the native `open` attributes. This view has no table controller, storage, or
 network operations. The table discovery boundary excludes metadata and nested
@@ -180,6 +180,12 @@ duplicating injected controls.
 
 ## External operations
 
+At startup the isolated content script reads the initial layout and metadata preferences
+from local storage. The page runtime takes a snapshot for each navigation. Storage changes
+update the next snapshot without replacing an active view. The native metadata option
+skips property view creation. Table mounting applies Wrap or Fit through the same controller
+actions as the toolbar before creating its controls. Reset clears those projections until remount.
+
 Clipboard writes and saved Freeze defaults are injected at the mount boundary. The default
 adapters use `navigator.clipboard` and `chrome.storage.local`; tests can supply replacements without
 changing controls or state transitions.
@@ -187,7 +193,8 @@ changing controls or state transitions.
 Freeze defaults resolve at discovery: a repository/heading rule takes priority over the global
 default, with an explicit zero pair remaining an override. Global values use a separate local
 storage key so saving them cannot replace existing version-2 heading rules. The extension Options
-page edits global values; changes are read on the next table mount. Removing a heading rule is an
+page edits global values and lists heading overrides, merging legacy entries with individual keys
+and excluding deleted rules. Changes are read on the next table mount. Removing a heading rule is an
 injected operation that returns the global values. The controller tracks a revision for Freeze
 edits, resets and removal requests. An initial default applies only at revision zero, and a
 removal result applies only at the revision at which the request started. Reset remains a temporary view

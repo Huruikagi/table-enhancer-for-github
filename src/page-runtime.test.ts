@@ -74,7 +74,7 @@ describe("page mutation routing", () => {
     const text = article?.querySelector("p")?.firstChild;
     if (text) text.textContent = "Updated";
     await flushMutations();
-    expect(reconcile).toHaveBeenCalledExactlyOnceWith(new Set([article]));
+    expect(reconcile).toHaveBeenCalledExactlyOnceWith(new Set([article]), "expanded");
   });
 
   it("limits late embedded data changes to articles in the same react-app", async () => {
@@ -87,6 +87,7 @@ describe("page mutation routing", () => {
     await flushMutations();
     expect(reconcile).toHaveBeenCalledExactlyOnceWith(
       new Set([document.querySelector("#first article")]),
+      "expanded",
     );
     reconcile.mockClear();
     const text = script.firstChild;
@@ -95,6 +96,7 @@ describe("page mutation routing", () => {
     await flushMutations();
     expect(reconcile).toHaveBeenCalledExactlyOnceWith(
       new Set([document.querySelector("#first article")]),
+      "expanded",
     );
   });
 
@@ -105,6 +107,7 @@ describe("page mutation routing", () => {
     await flushMutations();
     expect(reconcile).toHaveBeenCalledExactlyOnceWith(
       new Set(document.querySelectorAll(".markdown-body")),
+      "expanded",
     );
   });
 });

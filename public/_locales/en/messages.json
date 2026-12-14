@@ -7,8 +7,27 @@
   "hoverColumn": { "message": "Column only" },
   "hoverOff": { "message": "Off" },
   "globalFreezeSettings": { "message": "Global freeze settings" },
+  "initialDisplay": { "message": "Initial display" },
+  "displayHelp": { "message": "Applies when you open or reload a file." },
+  "tableLayout": { "message": "Table layout" },
+  "normalLayout": { "message": "Normal" },
+  "fitLayout": { "message": "Auto-fit and wrap" },
+  "metadataExpanded": { "message": "Expanded" },
+  "metadataCollapsed": { "message": "Collapsed" },
+  "metadataNative": { "message": "GitHub default" },
+  "hoverHelp": { "message": "Changes also apply to open tables." },
+  "headingDefaults": { "message": "Saved heading defaults" },
+  "headingHelp": {
+    "message": "Each rule applies to matching headings in one repository. Delete it to use the global settings on the next load."
+  },
+  "noHeadingDefaults": {
+    "message": "Use “Save default” in a table’s Freeze menu to add a rule here."
+  },
+  "deleteRule": { "message": "Delete" },
+  "confirmDelete": { "message": "Delete this heading default?" },
+  "deletedRule": { "message": "Heading default deleted" },
   "globalFreezeDescription": {
-    "message": "Default frozen rows and columns for all tables. Saved heading defaults take priority. Changes apply the next time you open or reload a page."
+    "message": "Choose 0–5 rows and columns. Saved heading defaults take priority on the next load."
   },
   "useGlobalDefault": { "message": "Use global default" },
   "globalDefaultApplied": { "message": "Global default applied" },

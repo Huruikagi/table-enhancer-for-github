@@ -6,7 +6,7 @@ permalink: /privacy-policy/
 
 # Privacy Policy
 
-Effective date: December 11, 2026
+Effective date: December 14, 2026
 
 Table Enhancer for GitHub is an unofficial Chrome extension that improves readability and navigation for wide tables on GitHub Markdown blob file preview pages.
 
@@ -18,7 +18,7 @@ Table Enhancer for GitHub does not collect, transmit, sell, or share user data.
 
 The extension uses Chrome's `storage` permission only to save the user's table display preferences locally in the user's browser with `chrome.storage.local`.
 
-The extension uses these preferences to restore your hover highlighting choice and your global and heading-specific freeze defaults on supported GitHub Markdown pages.
+The extension uses these preferences to restore the initial table layout, metadata display, hover highlighting and freeze defaults. Saved heading defaults include the repository name and heading text so they can be listed in Options and applied to matching tables.
 
 ## Network Requests
 

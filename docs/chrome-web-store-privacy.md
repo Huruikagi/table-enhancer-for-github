@@ -14,7 +14,7 @@ Table Enhancer for GitHub improves readability and navigation for wide tables on
 
 ### storage
 
-Used to remember the user's hover highlighting choice and global and repository-specific, heading-based freeze defaults locally in Chrome storage.
+Used to remember the initial table layout, metadata display, hover highlighting and freeze defaults locally in Chrome storage. Heading defaults include the repository and heading so they can be listed, edited and deleted in Options.
 
 The extension does not sync, transmit, sell, or share this data.
 
@@ -32,4 +32,4 @@ The extension does not load remote code and does not send network requests.
 
 ## Privacy Policy Summary
 
-Table Enhancer for GitHub does not collect, transmit, sell, or share user data. It stores hover highlighting preferences and freeze defaults locally in the user's browser for use on supported GitHub Markdown pages.
+Table Enhancer for GitHub does not collect, transmit, sell, or share user data. It stores display preferences and freeze defaults locally in the user's browser for use on supported GitHub Markdown pages.

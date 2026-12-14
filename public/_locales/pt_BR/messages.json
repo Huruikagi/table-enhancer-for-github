@@ -7,8 +7,27 @@
   "hoverColumn": { "message": "Apenas a coluna" },
   "hoverOff": { "message": "Desativado" },
   "globalFreezeSettings": { "message": "Configurações globais de congelamento" },
+  "initialDisplay": { "message": "Exibição inicial" },
+  "displayHelp": { "message": "Aplicado ao abrir ou recarregar um arquivo." },
+  "tableLayout": { "message": "Layout da tabela" },
+  "normalLayout": { "message": "Normal" },
+  "fitLayout": { "message": "Ajustar colunas e quebrar texto" },
+  "metadataExpanded": { "message": "Expandido" },
+  "metadataCollapsed": { "message": "Recolhido" },
+  "metadataNative": { "message": "Padrão do GitHub" },
+  "hoverHelp": { "message": "Também se aplica às tabelas abertas." },
+  "headingDefaults": { "message": "Padrões por título" },
+  "headingHelp": {
+    "message": "Cada regra vale para títulos iguais no mesmo repositório. Exclua a regra para usar os padrões globais ao recarregar."
+  },
+  "noHeadingDefaults": {
+    "message": "Use “Salvar padrão” no menu “Fixar” de uma tabela para adicionar uma regra."
+  },
+  "deleteRule": { "message": "Excluir" },
+  "confirmDelete": { "message": "Excluir este padrão de título?" },
+  "deletedRule": { "message": "Padrão excluído" },
   "globalFreezeDescription": {
-    "message": "Linhas e colunas congeladas por padrão para todas as tabelas. Os valores salvos por título têm prioridade. As alterações são aplicadas ao abrir ou recarregar a página."
+    "message": "Escolha de 0 a 5 linhas e colunas. Ao recarregar, os padrões por título têm prioridade."
   },
   "useGlobalDefault": { "message": "Usar padrão global" },
   "globalDefaultApplied": { "message": "Padrão global aplicado" },

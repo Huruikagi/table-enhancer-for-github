@@ -7,8 +7,27 @@
   "hoverColumn": { "message": "列のみ" },
   "hoverOff": { "message": "オフ" },
   "globalFreezeSettings": { "message": "全体の固定設定" },
+  "initialDisplay": { "message": "初期表示" },
+  "displayHelp": { "message": "ファイルを開くか、再読み込みすると反映されます。" },
+  "tableLayout": { "message": "表のレイアウト" },
+  "normalLayout": { "message": "通常" },
+  "fitLayout": { "message": "列幅を自動調整して折り返す" },
+  "metadataExpanded": { "message": "展開" },
+  "metadataCollapsed": { "message": "折りたたみ" },
+  "metadataNative": { "message": "GitHub 標準の表示" },
+  "hoverHelp": { "message": "開いている表にもすぐに反映されます。" },
+  "headingDefaults": { "message": "見出しごとの固定設定" },
+  "headingHelp": {
+    "message": "同じリポジトリ内で見出しが一致する表に適用されます。削除すると次回から全体設定が使われます。"
+  },
+  "noHeadingDefaults": {
+    "message": "表の「固定」メニューで「保存」を選ぶと、ここに表示されます。"
+  },
+  "deleteRule": { "message": "削除" },
+  "confirmDelete": { "message": "この見出しの固定設定を削除しますか？" },
+  "deletedRule": { "message": "見出しの固定設定を削除しました" },
   "globalFreezeDescription": {
-    "message": "すべての表に適用する固定行数・列数です。保存済みの見出し設定がある場合はそちらを優先します。変更は次回のページ表示・再読み込みから適用されます。"
+    "message": "行・列はそれぞれ 0～5 で指定します。次回表示時に、見出しごとの設定が優先されます。"
   },
   "useGlobalDefault": { "message": "見出し設定を解除して全体設定を使う" },
   "globalDefaultApplied": { "message": "全体設定を適用しました" },

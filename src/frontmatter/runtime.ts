@@ -1,3 +1,4 @@
+import type { DisplaySettings } from "../display-settings";
 import { isMarkdownBlobPage } from "../page-navigation";
 import { CACHE_SOURCE_ATTRIBUTE } from "./cache-source";
 import { type MetadataSource, readMetadataSource } from "./source";
@@ -81,12 +82,17 @@ function restore(article: HTMLElement): void {
 
 export function reconcileFrontmatter(
   articles: Iterable<HTMLElement> = document.querySelectorAll<HTMLElement>(".markdown-body"),
+  mode: DisplaySettings["metadata"] = "expanded",
 ): void {
   for (const [article] of views) {
     if (!article.isConnected) restore(article);
   }
   for (const article of articles) {
     if (!article.isConnected) continue;
+    if (mode === "native") {
+      restore(article);
+      continue;
+    }
     const candidate = firstTable(article);
     const source = sourceFor(article);
     const existing = views.get(article);
@@ -117,7 +123,7 @@ export function reconcileFrontmatter(
       restore(article);
     }
     if (!matches || views.has(article)) continue;
-    const view = createMetadataView(source.values);
+    const view = createMetadataView(source.values, mode === "expanded");
     views.set(article, {
       original: candidate.original,
       view,

@@ -7,8 +7,27 @@
   "hoverColumn": { "message": "Solo la columna" },
   "hoverOff": { "message": "Desactivado" },
   "globalFreezeSettings": { "message": "Configuración global de inmovilización" },
+  "initialDisplay": { "message": "Vista inicial" },
+  "displayHelp": { "message": "Se aplica al abrir o recargar un archivo." },
+  "tableLayout": { "message": "Diseño de tabla" },
+  "normalLayout": { "message": "Normal" },
+  "fitLayout": { "message": "Ajustar ancho y texto" },
+  "metadataExpanded": { "message": "Expandido" },
+  "metadataCollapsed": { "message": "Contraído" },
+  "metadataNative": { "message": "Vista original de GitHub" },
+  "hoverHelp": { "message": "También se aplica a las tablas abiertas." },
+  "headingDefaults": { "message": "Ajustes por encabezado" },
+  "headingHelp": {
+    "message": "Cada regla se aplica al mismo encabezado en un repositorio. Elimínala para usar los ajustes globales al recargar."
+  },
+  "noHeadingDefaults": {
+    "message": "En el menú «Fijar» de una tabla, usa «Guardar como predeterminado» para añadir una regla."
+  },
+  "deleteRule": { "message": "Eliminar" },
+  "confirmDelete": { "message": "¿Eliminar este ajuste de encabezado?" },
+  "deletedRule": { "message": "Ajuste eliminado" },
   "globalFreezeDescription": {
-    "message": "Filas y columnas inmovilizadas por defecto para todas las tablas. Los valores guardados por encabezado tienen prioridad. Los cambios se aplican al abrir o recargar la página."
+    "message": "Elige de 0 a 5 filas y columnas. Al recargar, tienen prioridad los ajustes por encabezado."
   },
   "useGlobalDefault": { "message": "Usar valores globales" },
   "globalDefaultApplied": { "message": "Valores globales aplicados" },
